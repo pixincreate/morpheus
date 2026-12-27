@@ -5,8 +5,8 @@
 Morpheus is a [Morphe](https://github.com/MorpheApp/morphe-patches) patch set for Android apps that assume Google Play Services.
 It patches two apps:
 
-- The Ather app (`com.athermobileapp`), verified against 13.5.1 and 13.6.0.
-- The Nothing X app (`com.nothing.smartcenter`), verified against 3.8.0 and 3.10.3.
+- The Ather app (`com.athermobileapp`), verified against 13.5.1, 13.6.0, and 14.0.0.
+- The Nothing X app (`com.nothing.smartcenter`), verified against 3.8.0, 3.10.3, and 3.10.7.
 
 The repository ships patches only.
 It never ships patched APKs or vendor binaries.
@@ -42,7 +42,7 @@ You may not need that, because you will probably uninstall it after getting the 
   `scripts/build.sh` defaults to Android Studio's bundled JBR (`/Applications/Android Studio.app/Contents/jbr/Contents/Home`).
   Newer JDKs such as Homebrew's JDK 27 fail the Android plugin's `jlink` step.
 - Android build-tools 37.0.0 (`zipalign`, `apksigner`, `aapt2`, `dexdump`) under `~/Library/Android/sdk`.
-- The Morphe CLI 1.16.0, downloaded by the build script into `build/tools/` and verified by SHA-256.
+- The Morphe CLI 2.8.0, downloaded by the build script into `build/tools/` and verified by SHA-256.
 
 ### What you supply
 
@@ -162,13 +162,13 @@ The Ather patches:
 | Bypass security check              | Stops the Developer Options warning and the root/Frida block.                                                                                                                                                                                                        |
 | Bypass signature guard             | Stops the native signature check that closes the app when the APK is not signed by Ather.                                                                                                                                                                            |
 | Report Ather's signing certificate | Reports the original Ather certificate hash to Google APIs that read `X-Android-Cert`. It does not change the Play Integrity app verdict.                                                                                                                              |
-| Bypass PairIP licence check        | Skips the Play license check that the re-signed app cannot pass. The 13.5.1 build dropped PairIP, so the patch is a no-op there; Ather 13.6.0 bundles PairIP again.                                                                                                    |
+| Bypass PairIP licence check        | Skips the Play license check that the re-signed app cannot pass. The 13.5.1 build dropped PairIP, so the patch is a no-op there; Ather 13.6.0 and 14.0.0 bundle PairIP again.                                                                                         |
 | Permission filter                  | Drops phone-location (and call log, contacts, SMS) from the request list at the single dialog choke point, so the app never asks for permissions it cannot use here. Nothing is faked; the OS permissions stay ungranted.                                            |
 | Pairing wizard                     | The setup wizard now asks only for Nearby device access, so scooter pairing can complete.                                                                                                                                                                            |
 | Analytics toggle                   | Blocks MoEngage, PostHog and Firebase events from the Morphe settings screen. Crashlytics is untouched so bugs stay reportable.                                                                                                                                      |
 | Map provider                       | Adds a provider chooser (Auto / OpenStreetMap / Google Maps). Mappls is removed because its licence is bound to Ather's signing certificate. OSM renders through the bundled MapLibre.                                                                               |
 | Morphe settings row                | Injects a "Morphe settings" row into the app's Account -> General settings list, and repairs the account rows whose deep links the app could not resolve.                                                                                                            |
-| Ride log                           | Rebuilds rides from the live odometer the app already receives, shows them in a Morphe history screen, exports CSV, and injects them into the app's own "All rides" list, month total and chart.                                                                     |
+| Ride log                           | Rebuilds rides from the live odometer the app already receives, shows them in a Morphe history screen, exports CSV, and injects them into the app's own "All rides" list. Ather 14.0.0 changed the monthly summary screen, so the month total and chart override applies on 13.x only. |
 | Enable ride stats                  | Turns on the app's own ride-statistics screens. The app gates them behind a server flag that stays off while the scooter is in incognito mode; the ride data itself still comes from the API.                                                                        |
 | Charge log                         | Records charging sessions with start/end state of charge.                                                                                                                                                                                                            |
 | True Health capture                | Keeps every True Health report the app fetches: part scores, battery health history and wear-and-tear (belt, brakes).                                                                                                                                                |
@@ -176,7 +176,7 @@ The Ather patches:
 | Morphe screens                     | Registers the Morphe screens, the optional background ride service and its boot receiver in the app manifest. The service keeps the app's process alive so rides are recorded with real start and end times even while the app is closed.                            |
 
 The `Show K1 token(s)` patch targets Nothing X.
-It hooks the `flutter_secure_storage` plugin inside the app process, because the token is encrypted at rest on 3.8.0 and 3.10.3.
+It hooks the `flutter_secure_storage` plugin inside the app process, because the token is encrypted at rest on 3.8.0, 3.10.3, and 3.10.7.
 
 More detail:
 

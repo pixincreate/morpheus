@@ -1,8 +1,24 @@
 # Ather patches
 
-Every patch on this page declares `compatibleWith("com.athermobileapp")` and was verified against Ather 13.5.1 (versionCode 324) and Ather 13.6.0 (versionCode 327).
+Every patch on this page declares `compatibleWith("com.athermobileapp")` and was verified against Ather 13.5.1 (versionCode 324), Ather 13.6.0 (versionCode 327), and Ather 14.0.0 (versionCode 335).
 Each patch records the smali it produces in its source file.
 The 13.6.0 release renamed or moved several targets, so each section lists both sets where they differ.
+
+## Ather 14.0.0 changes
+
+Ather 14.0.0 repeats PairIP and renames several obfuscated targets. The patches keep the 13.5.x and 13.6.0 fingerprints as fallbacks.
+
+- The local check moved to `com.ather.common.utils.coreUtils.o0.b(o0, boolean, int)`. The `Secure` singleton is `o0$a$c.a`.
+- The startup verifier moved from `startupintegrity.c.a` and `c.b` to `c.c` and `c.d`. The verdict enum remains `startupintegrity.b`.
+- `NativeRuntimeGuard` exposes static `a` and `c` methods that take the singleton. The continuous monitor moved to `integrity.f.invokeSuspend`.
+- The map provider resolver moved to `maps.usecase.e` and the provider enum moved to `maps.d0`.
+- The account row click handler moved to `account.ui.account.q0.o(q0, String)`.
+- The permission dialog moved to `designsystem.components.utils.j1.c` and now takes seven parameters. The pairing wizard moved to `permission.f0`.
+- The analytics `Unit` type is `kotlin.d0`. The service implementations are `analytics.service.c`, `d`, and `f`. The dispatcher remains `analytics.c.a(d, List)`.
+- `ScooterShadow$Scooters` now stores `tpms` after `users`. The local notifications patch injects before each return in the constructors that write `users`.
+- The ride-stats flag moved to `featureAccess.a.l`.
+- The True Health response classes moved to `com.ather.core.atherlabs.atherlabs.features.trueHealth.api.response`.
+- The previous-rides loader and click handler moved to `previousRides.m.j` and `m.g`. Ather 14.0.0 redesigned the monthly summary screen and changed its data model; the month override is skipped there, while the previous-rides list and its detail screen are patched.
 
 ## Ather 13.6.0 integrity changes
 
