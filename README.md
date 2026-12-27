@@ -13,48 +13,37 @@ It never ships patched APKs or vendor binaries.
 You build your own copy from your own APK.
 
 > [!CAUTION]
-> **Ather support is discontinued.**
-> No further Ather compatibility updates or patch releases will be issued.
-> Ather 14.0.0 makes ride history, ride statistics, achievements and alerts dependent on Ather's servers and Firebase App Check.
-> The client rejects protected requests when it cannot get an App Check token, and the server rejects requests without a valid token.
-> Play Integrity requires a Google Play-certified device and the original Play-signed APK.
-> GrapheneOS fails device integrity, and re-signed builds fail app integrity.
-> Ather's written support response limits compatibility to certified Android and iOS and does not offer a GrapheneOS fix.
-> The client-side patches still bypass PairIP, the local integrity gate, the developer-options sheet, the signature guard and the continuous monitor.
-> They cannot restore the server-backed features.
-> The final Ather patch set is v0.1.12.
-> It remains available for reference and research, without support.
+> **Ather support is discontinued.** No further Ather compatibility updates will be issued.
+> Ather 14.0.0 requires Ather's servers and Firebase App Check for ride data.
+> GrapheneOS and re-signed builds cannot obtain a valid Play Integrity-backed App Check token.
+> See [Ather support is discontinued](#ather-support-is-discontinued).
 
 ## Ather support is discontinued
 
-Ather 14.0.0 is the last Ather release this project supports.
+Ather 14.0.0 is the final supported release.
 Morpheus will not issue further Ather patches or compatibility updates.
 
-The decision follows from Ather's architecture, not from one failed fingerprint.
-Ather moved the useful ride data out of the client.
-Ride history, ride statistics, achievements, ride highlights and alerts depend on Ather's server responses.
-The 14.0.0 core network client enforces Firebase App Check with the Play Integrity provider.
-When it cannot get a token, it throws `AppCheckUnavailableException` before the request leaves the phone.
-When a request reaches the server without a valid token, the server rejects it.
-
-The token depends on a Play-certified device and the original Play-signed APK.
+The 14.0.0 client uses Ather's servers for ride history, ride statistics, achievements, highlights and alerts.
+These features use Cuppa endpoints such as `/metrics/monthly/rides`, `/metrics/yearly/rides` and `/metrics/lifetime/summary`.
+`com.ather.core.ktorclient.b0` adds `X-Firebase-AppCheck` to protected requests and throws `AppCheckUnavailableException` when no token is available.
+Ather's backend verifies the token.
+Firebase App Check requires a Play-recognized APK.
+Play Integrity requires a Play-certified device.
 GrapheneOS fails device integrity.
 A re-signed build fails app integrity.
-Morpheus cannot change either verdict from the client.
-The older client patches can bypass Ather's local checks, but every server-backed feature remains under Ather's control.
+The local patches can bypass PairIP and the client checks, but they cannot provide the server data or change the verdicts.
 
-Ather's written support response matches this design.
-It limits compatibility to certified Android and iOS and does not offer a GrapheneOS fix.
+`ScooterShadow$Scooters` contains `RemoteShutdown` and `RemoteImmobilizerV2`.
+The app exposes "Shutdown your Ather from your phone" through the server-backed model.
+The client has no offline authority over these commands.
+Ather's backend is in the control path for these commands.
 
-The effect is vendor lock-in.
-The 14.0.0 ride section does not give the user a local copy of the ride statistics that Ather holds.
-It makes the client a display for data that the user cannot export or control without Ather's service.
-This is not a user-protection measure.
-It protects Ather's control over the client and its data, not the user's device.
+Ather's written support response limits compatibility to certified Android and iOS and does not offer a GrapheneOS fix.
+Ather's local checks (root, Frida, LSPosed, emulator, developer options, signature and Play Integrity) enforce Ather's release and server trust chain.
+They do not give the user local access to the app's data.
+This is a control boundary for Ather's distribution and backend, not a user-protection measure.
 
 The Ather patches are archived at v0.1.12.
-They remain available under the repository license for preservation and research.
-They are not supported.
 The Nothing X patches remain maintained.
 
 ## Lore
