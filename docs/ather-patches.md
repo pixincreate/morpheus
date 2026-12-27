@@ -1,8 +1,34 @@
 # Ather patches
 
-Every patch on this page declares `compatibleWith("com.athermobileapp")` and was verified against Ather 13.5.1 (versionCode 324), Ather 13.6.0 (versionCode 327), and Ather 14.0.0 (versionCode 335).
+> [!CAUTION]
+> **Ather support is discontinued.**
+> The last verified release is Ather 14.0.0 (versionCode 335), with patch bundle v0.1.12.
+> No further Ather compatibility updates will be issued.
+> The patches remain for reference and research.
+> See the README section "Ather support is discontinued" for the full statement.
+
+Every patch on this page declares `compatibleWith("com.athermobileapp")` and was last verified against Ather 13.5.1 (versionCode 324), Ather 13.6.0 (versionCode 327), and Ather 14.0.0 (versionCode 335).
 Each patch records the smali it produces in its source file.
 The 13.6.0 release renamed or moved several targets, so each section lists both sets where they differ.
+
+## Support status
+
+Ather 14.0.0 is the final supported release.
+Ather's ride history, ride statistics, achievements, highlights and alerts are server-backed.
+The new core Ktor client enforces Firebase App Check with the Play Integrity provider.
+The App Check plugin `com.ather.core.ktorclient.b0` throws `AppCheckUnavailableException` when it cannot obtain a token.
+Cuppa's `RideStatsApi` (`com.ather.core.cuppa.api.h1`) uses that client.
+The server still verifies the token.
+
+Play Integrity requires a Google Play-certified device and the original Play-signed APK.
+GrapheneOS fails device integrity.
+A re-signed build fails app integrity.
+The client patches can bypass PairIP and Ather's local checks, but they cannot change those verdicts or restore server-backed features.
+
+Ather's written support response limits compatibility to certified Android and iOS and does not offer a GrapheneOS fix.
+
+Morpheus will not keep adapting to obfuscated client targets while the authoritative checks and data remain on Ather's servers.
+The Ather patch set is archived at v0.1.12 and is not supported.
 
 ## Ather 14.0.0 changes
 

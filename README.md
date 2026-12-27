@@ -5,21 +5,57 @@
 Morpheus is a [Morphe](https://github.com/MorpheApp/morphe-patches) patch set for Android apps that assume Google Play Services.
 It patches two apps:
 
-- The Ather app (`com.athermobileapp`), verified against 13.5.1, 13.6.0, and 14.0.0.
+- The Ather app (`com.athermobileapp`). **Support is discontinued.** The last verified release is 14.0.0. See [Ather support is discontinued](#ather-support-is-discontinued).
 - The Nothing X app (`com.nothing.smartcenter`), verified against 3.8.0, 3.10.3, and 3.10.7.
 
 The repository ships patches only.
 It never ships patched APKs or vendor binaries.
 You build your own copy from your own APK.
 
-> [!WARNING]
-> The Ather patches are present and work on the client side.
-> The app launches, PairIP and the local integrity gate are bypassed, and the integrity dialog no longer appears.
-> The server-side Firebase App Check restriction remains.
-> Login fails on GrapheneOS.
-> On a re-signed build, login also fails unless Ather enabled `allowUnrecognizedVersion`.
-> Ather's written support response limits compatibility to certified Android and iOS, and it does not offer a GrapheneOS fix.
-> See [Login limitation](#login-limitation).
+> [!CAUTION]
+> **Ather support is discontinued.**
+> No further Ather compatibility updates or patch releases will be issued.
+> Ather 14.0.0 makes ride history, ride statistics, achievements and alerts dependent on Ather's servers and Firebase App Check.
+> The client rejects protected requests when it cannot get an App Check token, and the server rejects requests without a valid token.
+> Play Integrity requires a Google Play-certified device and the original Play-signed APK.
+> GrapheneOS fails device integrity, and re-signed builds fail app integrity.
+> Ather's written support response limits compatibility to certified Android and iOS and does not offer a GrapheneOS fix.
+> The client-side patches still bypass PairIP, the local integrity gate, the developer-options sheet, the signature guard and the continuous monitor.
+> They cannot restore the server-backed features.
+> The final Ather patch set is v0.1.12.
+> It remains available for reference and research, without support.
+
+## Ather support is discontinued
+
+Ather 14.0.0 is the last Ather release this project supports.
+Morpheus will not issue further Ather patches or compatibility updates.
+
+The decision follows from Ather's architecture, not from one failed fingerprint.
+Ather moved the useful ride data out of the client.
+Ride history, ride statistics, achievements, ride highlights and alerts depend on Ather's server responses.
+The 14.0.0 core network client enforces Firebase App Check with the Play Integrity provider.
+When it cannot get a token, it throws `AppCheckUnavailableException` before the request leaves the phone.
+When a request reaches the server without a valid token, the server rejects it.
+
+The token depends on a Play-certified device and the original Play-signed APK.
+GrapheneOS fails device integrity.
+A re-signed build fails app integrity.
+Morpheus cannot change either verdict from the client.
+The older client patches can bypass Ather's local checks, but every server-backed feature remains under Ather's control.
+
+Ather's written support response matches this design.
+It limits compatibility to certified Android and iOS and does not offer a GrapheneOS fix.
+
+The effect is vendor lock-in.
+The 14.0.0 ride section does not give the user a local copy of the ride statistics that Ather holds.
+It makes the client a display for data that the user cannot export or control without Ather's service.
+This is not a user-protection measure.
+It protects Ather's control over the client and its data, not the user's device.
+
+The Ather patches are archived at v0.1.12.
+They remain available under the repository license for preservation and research.
+They are not supported.
+The Nothing X patches remain maintained.
 
 ## Lore
 
